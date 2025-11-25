@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Lost & Found — QR Link</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f2f2f2;
+    padding: 40px;
+  }
+  #qr { margin-top: 20px; }
+  .box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    background: #333;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<h2>Lost & Found — QR Link</h2>
+<p>QR automatically opens this link:</p>
+
+<h3 id="urlText">https://mvn-lostfound.netlify.app</h3>
+
+<div class="box">
+  <canvas id="qr"></canvas>
+</div>
+
+<button onclick="window.open('https://mvn-lostfound.netlify.app','_blank')">
+  Open Website
+</button>
+
+<script>
+  const finalURL = "https://mvn-lostfound.netlify.app";
+  document.getElementById("urlText").innerText = finalURL;
+
+  QRCode.toCanvas(
+    document.getElementById("qr"),
+    finalURL,
+    { width: 250 },
+    function (error) {
+      if (error) console.error(error);
+    }
+  );
+</script>
+
+</body>
+</html>
